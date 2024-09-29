@@ -1,5 +1,5 @@
 {
-    "prefix": "!",
+    "prefix": "loq!",
     "logging": {
         "level": "INFO",
         "file": "var/log/loquacia.log"

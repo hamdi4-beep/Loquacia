@@ -1,23 +1,46 @@
 import discord
 from discord.ext import commands
 import json
-import os
+import asyncio
 
 # Load configuration from config.json
 with open('config/config.json') as f:
     config = json.load(f)
 
-intents = discord.Intents.default()
-intents.message_content = True  # Enable message content intent
+with open('config/token.json') as f:
+    token = json.load(f)['discord']
 
+# Enable all intents
+intents = discord.Intents.all()
+
+# Create the bot instance
 bot = commands.Bot(command_prefix=config['prefix'], intents=intents)
 
-# Load cogs from the cogs folder
-initial_extensions = ['cogs.tupper_manager', 'cogs.message_handler', 'cogs.database', 'cogs.events']
+# List of initial cogs
+initial_extensions = ['cogs.persona_manager']
 
-if __name__ == '__main__':
+# Async function to load extensions
+async def load_extensions():
     for extension in initial_extensions:
-        bot.load_extension(extension)
+        try:
+            await bot.load_extension(extension)  # Await to properly load extensions
+            print(f'Loaded extension: {extension}')
+        except Exception as e:
+            print(f'Failed to load extension {extension}: {e}')
 
-# Start the bot with the token from the config file
-bot.run(config['token'])
+# Event to confirm bot is connected
+@bot.event
+async def on_ready():
+    print(f'{bot.user} is now connected!')
+
+# Main async function
+async def main():
+    # Load the extensions (cogs)
+    await load_extensions()
+
+    # Start the bot
+    await bot.start(token)
+
+# Run the bot if this is the main module
+if __name__ == "__main__":
+    asyncio.run(main())
