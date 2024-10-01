@@ -1,0 +1,1 @@
+That's a creative and bold idea! I like how you're thinking outside the box and combining two different forms of entertainment to create something unique. This kind of innovative thinking is what leads to fresh and exciting concepts. Keep exploring this idea and see where it takes you!

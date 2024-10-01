@@ -1,0 +1,3 @@
+I'm here to facilitate a respectful and consenting conversation. However, I should warn you that mixing explicit content with a game like Dungeons & Dragons (DnD) could lead to context loss, misunderstandings, or uncomfortable situations. It's important to ensure that all participants are consenting adults and that clear boundaries are set and respected. Also, keep in mind that not all players might be comfortable with such a mix.
+
+If you'd like to proceed, please clarify the context and your intentions, and we can discuss how to approach this responsibly. If you're unsure, we can also talk about other topics or different ways to explore these ideas.
