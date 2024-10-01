@@ -1,47 +1,54 @@
+import os
+import random
+import time
+
 import requests
 import json
 from abc import ABC, abstractmethod
+from mistralai import Mistral  # Importing the official Mistral library
+from lib.utils import change_to_project_root
 
+change_to_project_root()
 with open('config/token.json') as f:
-    token = json.load(f)['discord']
+    token = json.load(f)['mistral']
+
+model = "mistral-large-latest"
+
+# Initialize the Mistral client with the API key
+client = Mistral(api_key=token)
+
 
 class MistralAPIClient:
     """
-    A class for interacting with the Mistral API.
+    A class for interacting with the Mistral API using the official client.
     """
 
-    api_key = token
-
     def __init__(self):
-        self.base_url = "https://api.mistral.ai/v1"
+        self.model = model
+        self.client = client
 
     def send_message(self, persona, message: str) -> dict:
         """
         Sends a message to the Mistral API using the persona's specific message structure.
         """
-        url = f"{self.base_url}/chat"
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json"
-        }
-        payload = persona.prepare_message(message)
+        # Get the prepared message structure from the Persona
+        messages = persona.prepare_message(message)
 
-        response = requests.post(url, headers=headers, json=payload)
+        time.sleep(random.randint(1, 10))
+        # Use the official Mistral client to send the message and get a response
+        chat_response = self.client.chat.complete(
+            model=self.model,
+            messages=messages
+        )
 
-        if response.status_code != 200:
-            raise Exception(f"Failed to send message: {response.status_code}, {response.text}")
-
-        return response.json()
-
+        # Return the generated response from the API
+        return chat_response.choices[0].message.content
 
 class Persona(ABC):
     """
     Abstract base class for a Persona.
     Every persona will have its own way of handling messages.
     """
-
-    def __init__(self, name: str):
-        self.name = name
 
     @abstractmethod
     def prepare_message(self, message: str) -> dict:

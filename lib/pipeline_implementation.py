@@ -63,9 +63,6 @@ class PipelineManager:
 class PipelineStage:
     """Base class for all pipeline stages."""
 
-    def __init__(self, name):
-        self.name = name
-
     def process(self, context: PipelineContext, vault_manager: ObsidianVaultManager):
         """Processes the input context and returns the modified context."""
         raise NotImplementedError("Each stage must implement the process method.")

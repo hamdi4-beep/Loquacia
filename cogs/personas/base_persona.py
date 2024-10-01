@@ -25,7 +25,6 @@ class BasePersona(commands.Cog):
         webhook = await persona_manager.get_webhook(message.channel, self.persona_name)
 
         if webhook:
-            avatar_path = os.path.join('personas', self.avatar_url)
             content = message.content.replace(self.persona_name + ":", "").strip()
 
             try:
@@ -33,8 +32,7 @@ class BasePersona(commands.Cog):
                     content=content,
                     username=self.persona_name,
                     avatar_url=f"{self.avatar_url}",
-                    #files=[discord.File(avatar_path)]
                 )
-                await message.delete()  # Optionally delete the original message
+                #await message.delete()  # Optionally delete the original message
             except Exception as e:
                 print(f"Error while sending message as {self.persona_name}: {e}")

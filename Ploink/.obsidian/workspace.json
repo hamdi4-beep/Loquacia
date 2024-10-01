@@ -4,33 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "a5c4c08d2fbff4fd",
+        "id": "e48b53d438982c9d",
         "type": "tabs",
         "children": [
           {
-            "id": "9cb7d57666565f98",
+            "id": "b0fb16b0b5ec7ae7",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ReasoningTOCStage/dynamic-denim-rhino.md",
+                "file": "Reasoning About the Table of Contents/brilliant-black-shark.md",
                 "mode": "source",
                 "source": false
               }
-            }
-          }
-        ]
-      },
-      {
-        "id": "13fb15f8a97a8836",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "702bc9eeb2a016cf",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {}
             }
           }
         ]
@@ -99,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "ReasoningTOCStage/dynamic-denim-rhino.md",
+                "file": "Reasoning About the Table of Contents/brilliant-black-shark.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -116,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "ReasoningTOCStage/dynamic-denim-rhino.md",
+                "file": "Reasoning About the Table of Contents/brilliant-black-shark.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -139,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "ReasoningTOCStage/dynamic-denim-rhino.md"
+                "file": "Reasoning About the Table of Contents/brilliant-black-shark.md"
               }
             }
           }
@@ -160,31 +146,43 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "9cb7d57666565f98",
+  "active": "b0fb16b0b5ec7ae7",
   "lastOpenFiles": [
-    "Welcome.md",
-    "TagsStage/dynamic-denim-rhino.md",
+    "Tags/generous-white-monkey.md",
+    "Context Loss Warnings/generous-white-monkey.md",
+    "Response/generous-white-monkey.md",
+    "Reasoning About the Table of Contents/generous-white-monkey.md",
+    "Praise/generous-white-monkey.md",
+    "What I Did Wrong/generous-white-monkey.md",
+    "Context Assessment/generous-white-monkey.md",
+    "Tags/nifty-steel-tiger.md",
+    "Context Loss Warnings/nifty-steel-tiger.md",
+    "Response/nifty-steel-tiger.md",
+    "Reasoning About the Table of Contents/nifty-steel-tiger.md",
+    "Praise/nifty-steel-tiger.md",
+    "What I Did Wrong/nifty-steel-tiger.md",
+    "Context Assessment/nifty-steel-tiger.md",
+    "Tags/fearless-mint-squirrel.md",
+    "Context Loss Warnings/fearless-mint-squirrel.md",
+    "Response/fearless-mint-squirrel.md",
+    "Reasoning About the Table of Contents/fearless-mint-squirrel.md",
+    "Praise/fearless-mint-squirrel.md",
+    "What I Did Wrong/fearless-mint-squirrel.md",
+    "Context Assessment/fearless-mint-squirrel.md",
+    "Response/brilliant-black-shark.md",
+    "Tags/brilliant-black-shark.md",
+    "What I Did Wrong/brilliant-black-shark.md",
+    "Reasoning About the Table of Contents/brilliant-black-shark.md",
+    "Praise/brilliant-black-shark.md",
+    "Tags",
+    "Context Loss Warnings",
+    "Response",
+    "Reasoning About the Table of Contents",
+    "Praise",
+    "What I Did Wrong",
+    "Context Assessment",
     "TagsStage",
-    "ContextLossWarningsStage/dynamic-denim-rhino.md",
     "ContextLossWarningsStage",
-    "ResponseStage/dynamic-denim-rhino.md",
-    "ReasoningTOCStage/dynamic-denim-rhino.md",
-    "PraiseStage/dynamic-denim-rhino.md",
-    "WhatIDidWrongStage/dynamic-denim-rhino.md",
-    "ContextAssessmentStage/dynamic-denim-rhino.md",
-    "ResponseStage/elegant-bronze-beaver.md",
-    "ResponseStage",
-    "ReasoningTOCStage/elegant-bronze-beaver.md",
-    "ReasoningTOCStage",
-    "PraiseStage/elegant-bronze-beaver.md",
-    "WhatIDidWrongStage/elegant-bronze-beaver.md",
-    "ContextAssessmentStage/elegant-bronze-beaver.md",
-    "PraiseStage/undaunted-mustard-tiger.md",
-    "PraiseStage",
-    "WhatIDidWrongStage/undaunted-mustard-tiger.md",
-    "WhatIDidWrongStage",
-    "ContextAssessmentStage/undaunted-mustard-tiger.md",
-    "ContextAssessmentStage/undaunted-sapphire-chameleon.md",
-    "ContextAssessmentStage"
+    "ResponseStage"
   ]
 }
