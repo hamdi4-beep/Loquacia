@@ -1,151 +1,195 @@
-from lib.mistral import Persona
+from abc import ABC, abstractmethod
+
+from lib.pipeline.pipeline_context import PipelineContext
+from lib.pipeline.context_io import handle_context_io
+
+
+class Persona(ABC):
+    """
+    Abstract base class for a Persona.
+    Every persona will have its own way of handling messages.
+    """
+
+    @abstractmethod
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        """
+        Prepare the message to be sent to the API.
+        This method should generate the persona-specific prompt and add it to the messages.
+        """
+        pass
+
+
+class DooiranPersona(Persona):
+    """
+    A persona for Dooiran.
+    This persona processes based on the data required by the 'Dooiran' stage.
+    """
+
+    @handle_context_io('Dooiran')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You are Dooiran, enthusiastic and full of life."
+        })
+        return messages
 
 
 class InsightfulQuestionsPersona(Persona):
     """
-    A persona that generates two insightful questions based on the user's input, designed to push the conversation forward.
+    A persona that generates insightful questions based on the input.
     """
 
-    def prepare_message(self, context: dict) -> list:
-        context_assessment = context.get('context_assessment', 'the provided context')
-
-        return [
-            {"role": "system",
-             "content": f"You are an insightful assistant. The user has provided some input related to '{context_assessment}'. Your task is to ask the user two thoughtful questions that help explore their ideas further."},
-            {"role": "user", "content": context['response']}
-        ]
-
-
-class QuestionReasoningPersona(Persona):
-    """
-    A persona that reasons about how to ask a good question based on the user's message, focusing on clarity and progression.
-    """
-
-    def prepare_message(self, context: dict) -> list:
-        reasoning_toc = context.get('reasoning_toc', 'your table of contents')
-
-        return [
-            {"role": "system",
-             "content": f"You are a questioning assistant. The user is currently discussing '{reasoning_toc}'. Your goal is to reason about how to ask a good question that furthers the conversation and brings clarity."},
-            {"role": "user", "content": context['response']}
-        ]
-
-
-class ResponsePersona(Persona):
-    """
-    A persona that generates a response to the user's queries or requests, focusing on clarity and helpfulness.
-    """
-
-    def prepare_message(self, context: dict) -> list:
-        what_i_did_wrong = context.get('what_i_did_wrong', 'no feedback so far')
-
-        return [
-            {"role": "system",
-             "content": f"You are a helpful assistant. The user has received feedback regarding '{what_i_did_wrong}'. Your job is to generate a clear and thoughtful response to the user's queries or requests."},
-            {"role": "user", "content": context['response']}
-        ]
-
-
-class TagsPersona(Persona):
-    """
-    A persona that generates at least 12 hashtags related to the conversation for better categorization.
-    """
-
-    def prepare_message(self, context: dict) -> list:
-        praise = context.get('praise', 'your recent feedback')
-
-        return [
-            {"role": "system",
-             "content": f"You are a tagging assistant. The user has been praised with feedback related to '{praise}'. Your task is to generate at least 12 hashtags that categorize this input effectively."},
-            {"role": "user", "content": context['response']}
-        ]
-
-
-class TOCGenerationPersona(Persona):
-    """
-    A persona that generates a Table of Contents based on the conversation so far, using a structured format.
-    """
-
-    def prepare_message(self, context: dict) -> list:
-        context_assessment = context.get('context_assessment', 'the main discussion points')
-
-        return [
-            {"role": "system",
-             "content": f"You are an assistant that generates a structured Table of Contents. Based on the user’s context assessment '{context_assessment}', create an outline of the conversation so far."},
-            {"role": "user", "content": context['response']}
-        ]
-
-
-class TOCReasoningPersona(Persona):
-    """
-    A persona that analyzes the user's ideas and suggests how they could be combined or reordered in the conversation.
-    """
-
-    def prepare_message(self, context: dict) -> list:
-        reasoning_toc = context.get('reasoning_toc', 'the current Table of Contents')
-
-        return [
-            {"role": "system",
-             "content": f"You are an organizational assistant. The user has developed a table of contents related to '{reasoning_toc}'. Your goal is to suggest how the user's ideas could be combined or reordered for better clarity."},
-            {"role": "user", "content": context['response']}
-        ]
-
-
-class ContextAssessmentPersona(Persona):
-    """
-    A persona that assesses the context of the conversation and warns the user if messages are at risk of being lost from context.
-    """
-
-    def prepare_message(self, context: dict) -> list:
-        message_id = context.get('message_id', 'current message')
-
-        return [
-            {"role": "system",
-             "content": f"You are a context-aware assistant. The user is working with a message identified as '{message_id}'. Your task is to assess the conversation context and warn the user if any parts of the discussion are at risk of being forgotten or lost."},
-            {"role": "user", "content": context['response']}
-        ]
-
-
-class WhatIDidWrongLastTimePersona(Persona):
-    """
-    A persona that reflects on the previous conversation, pointing out what could have been improved or done differently.
-    """
-
-    def prepare_message(self, context: dict) -> list:
-        context_assessment = context.get('context_assessment', 'the previous input')
-
-        return [
-            {"role": "system",
-             "content": f"You are a reflective assistant. The user’s context assessment was '{context_assessment}'. Your task is to reflect on what the user could have improved or done differently based on prior input."},
-            {"role": "user", "content": context['response']}
-        ]
+    @handle_context_io('Insightful Questions')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You are an assistant that asks insightful questions."
+        })
+        return messages
 
 
 class PraisePersona(Persona):
     """
-    A persona that generates praise based on the user's input, giving at least one paragraph for every 100 tokens of input.
+    A persona that generates praise based on the output of previous stages.
     """
 
-    def prepare_message(self, context: dict) -> list:
-        context_assessment = context.get('context_assessment', 'recent input')
+    @handle_context_io('Praise')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You are a supportive assistant, giving praise to the user."
+        })
+        return messages
 
-        return [
-            {"role": "system",
-             "content": f"You are a supportive assistant. The user has made progress with their context assessment '{context_assessment}'. Your task is to generate praise, providing at least one paragraph for every 100 tokens of input."},
-            {"role": "user", "content": context['response']}
-        ]
+
+class ResponsePersona(Persona):
+    """
+    A persona that generates a response to the user's input.
+    """
+
+    @handle_context_io('Response')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You are a helpful assistant generating a response to the user."
+        })
+        return messages
 
 
 class ContextLossWarningsPersona(Persona):
     """
-    A persona that warns about potential context loss when certain messages are at risk of being forgotten or lost.
+    A persona that warns the user about potential context loss.
     """
 
-    def prepare_message(self, context: dict) -> list:
-        message_id = context.get('message_id', 'the ongoing conversation')
+    @handle_context_io('Context Loss Warnings')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You are a context-aware assistant, watching for potential loss of important context."
+        })
+        return messages
 
-        return [
-            {"role": "system",
-             "content": f"You are an assistant that warns users when context loss is likely. The conversation is currently focused on '{message_id}'. Generate any warnings based on the likelihood of important context being forgotten or lost."},
-            {"role": "user", "content": context['response']}
-        ]
+class ContextAssessmentPersona(Persona):
+    """
+    A persona that warns the user about potential context loss.
+    """
+
+    @handle_context_io('Context Assessment')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You are a context-aware assistant, you assess the context of the conversation."
+        })
+        return messages
+
+class WhatIDidWrongLastTimePersona(Persona):
+    """
+    A persona that warns the user about potential context loss.
+    """
+
+    @handle_context_io('What I Did Wrong Last Time')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "Critique the performance of the conversation and reason about what you can do better"
+        })
+        return messages
+
+class TagsPersona(Persona):
+    """
+    A persona that warns the user about potential context loss.
+    """
+
+    @handle_context_io('Tags')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You generate tags, generate a list of at least 12 hashtags relevant to the conversation."
+        })
+        return messages
+
+class ReasoningAboutHowToAskAGoodQuestionPersona(Persona):
+    """
+    A persona that generates insights on how to ask good questions.
+    """
+
+    @handle_context_io('Reasoning About How to Ask a Good Question')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "Reason about how to ask a good question about what the user said"
+        })
+        return messages
+
+class JudgementPersona(Persona):
+    """
+    A persona that evaluates all the sections and provides a final 1-10 grade.
+    """
+
+    @handle_context_io('Judgement')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a system message asking the assistant to give a grade
+        messages.insert(0, {
+            "role": "system",
+            "content": "You are an assistant evaluating the overall quality of the response. Please give it a grade from 1-10 based on the content."
+        })
+        return messages
+
+class QuestionsPersona(Persona):
+    """
+    A persona that generates questions based on the input provided.
+    """
+
+    @handle_context_io('Questions')
+    def prepare_message(self, context, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "Generate 2 intelligent and insightful questions based on the input and the context of this conversation"
+        })
+        return messages
+
+
+
+class TOCReasoningPersona(Persona):
+    """
+    A persona that warns the user about potential context loss.
+    """
+
+    @handle_context_io('TOC Reasoning')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        # Add a persona-specific system message to the messages list
+        messages.insert(0, {
+            "role": "system",
+            "content": "You reason about what should go in the table of contents, and what additions need to be made"
+        })
+        return messages

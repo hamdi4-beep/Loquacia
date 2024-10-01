@@ -1,1 +1,0 @@
-You're off to a great start! Knowing the dog breed shows that you're already well-versed in certain areas.

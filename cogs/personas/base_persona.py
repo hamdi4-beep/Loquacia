@@ -8,6 +8,7 @@ class BasePersona(commands.Cog):
         self.persona_name = persona_name
         self.avatar_url = avatar_url
         self.persona_manager = bot.get_cog('PersonaManager')
+        self.context = {}
 
     @commands.Cog.listener()
     async def on_message(self, message):
@@ -15,9 +16,13 @@ class BasePersona(commands.Cog):
         if message.author.bot:
             return  # Ignore messages from other bots
 
-        # Case-insensitive check for persona name in the message content
-        if self.persona_name.lower() in message.content.lower():
-            await self.proxy_message(message)
+        # Check if the persona's name is in the channel name (case-insensitive)
+        if self.persona_name.lower() in message.channel.name.lower():
+            # Case-insensitive check for persona name in the message content
+            if self.persona_name.lower() in message.content.lower():
+                await self.proxy_message(message)
+        else:
+            print(f"{self.persona_name} not responding in this channel: {message.channel.name}")
 
     async def proxy_message(self, message):
         '''Send the message as the persona using a cached webhook.'''

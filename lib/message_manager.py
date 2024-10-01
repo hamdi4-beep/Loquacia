@@ -2,7 +2,7 @@ import json
 import os
 import random
 
-from lib.pipeline_implementation import PipelineContext
+from lib.pipeline.pipeline_implementation import PipelineContext
 
 
 class MessageIDGenerator:
@@ -40,5 +40,5 @@ class MessageManager:
     def create_message_context(self, user_input):
         """Create a PipelineContext object from user input and assign a message ID."""
         message_id = self.id_generator.generate_message_id()
-        context = PipelineContext(data=user_input, message_id=message_id)
+        context = PipelineContext(message=user_input, message_id=message_id)
         return context

@@ -1,0 +1,43 @@
+digraph PloinkFlow {
+    rankdir=LR;
+
+    "Context Assessment" [style=filled, fillcolor=yellow, shape=ellipse];
+    "What I Did Wrong Last Time" [style=filled, fillcolor=lightcoral, shape=ellipse];
+    "Praise" [style=filled, fillcolor=lightblue, shape=ellipse];
+    "Reasoning About the Table of Contents" [style=filled, fillcolor=lightpink, shape=ellipse];
+    "Response" [style=filled, fillcolor=lightgreen, shape=ellipse];
+    "Tags" [style=filled, fillcolor=lightcyan, shape=ellipse];
+    "Reasoning About How to Ask a Good Question" [style=filled, fillcolor=lightgray, shape=ellipse];
+    "Questions" [style=filled, fillcolor=lightyellow, shape=ellipse];
+    "Judgement" [style=filled, fillcolor=lightpink, shape=ellipse];  # New Judgement stage
+
+    # Connections from Context Assessment
+    "Context Assessment" -> "What I Did Wrong Last Time" [label="context_assessment"];
+    "Context Assessment" -> "Praise" [label="context_assessment"];
+    "Context Assessment" -> "Response" [label="context_assessment"];
+    "Context Assessment" -> "Reasoning About the Table of Contents" [label="context_assessment"];
+
+    # Connections from What I Did Wrong Last Time
+    "What I Did Wrong Last Time" -> "Praise" [label="what_i_did_wrong"];
+    "What I Did Wrong Last Time" -> "Response" [label="what_i_did_wrong"];
+    "What I Did Wrong Last Time" -> "Reasoning About How to Ask a Good Question" [label="what_i_did_wrong"];
+
+    # Connections from Praise
+    "Praise" -> "Tags" [label="praise"];
+
+    # Connections from Response
+    "Response" -> "Reasoning About How to Ask a Good Question" [label="response"];
+    "Response" -> "Questions" [label="response"];
+
+    # Connections from Reasoning About the Table of Contents
+    "Reasoning About the Table of Contents" -> "Tags" [label="toc_structure"];
+
+    # Connections from Reasoning About How to Ask a Good Question
+    "Reasoning About How to Ask a Good Question" -> "Questions" [label="insightful_questions"];
+
+    # Connections from Tags
+    "Tags" -> "Questions" [label="tags"];
+
+    # Final connection to Judgement stage
+    "Questions" -> "Judgement" [label="final_grade"];
+}

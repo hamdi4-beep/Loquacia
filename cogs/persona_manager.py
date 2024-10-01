@@ -2,6 +2,9 @@ import discord
 from discord.ext import commands
 import os
 
+from lib.utils import print_traceback
+
+
 class PersonaManager(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -28,7 +31,8 @@ class PersonaManager(commands.Cog):
                     await self.bot.load_extension(f'cogs.personas.{cog_name}')
                     print(f'Loaded persona: {cog_name}')
                 except Exception as e:
-                    print(f'Failed to load persona {cog_name}: {str(e)}')
+                    print_traceback(e)
+                    print(f'Failed to load persona {cog_name}')
 
     async def get_webhook(self, channel, persona_name):
         '''Get or create a webhook for the persona.'''

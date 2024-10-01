@@ -1,0 +1,43 @@
+digraph PloinkFlow {
+    rankdir=LR;
+
+    # Node definitions with cohesive hex colors for better aesthetics
+    "Context Assessment" [style=filled, fillcolor="#FFD700", shape=ellipse];
+    "What I Did Wrong Last Time" [style=filled, fillcolor="#FF6347", shape=ellipse];
+    "Praise" [style=filled, fillcolor="#87CEFA", shape=ellipse];
+    "Reasoning About the Table of Contents" [style=filled, fillcolor="#FFB6C1", shape=ellipse];
+    "Response" [style=filled, fillcolor="#90EE90", shape=ellipse];
+    "Context Loss Warnings" [style=filled, fillcolor="#B0C4DE", shape=ellipse];
+    "Tags" [style=filled, fillcolor="#E0FFFF", shape=ellipse];
+    "Reasoning About How to Ask a Good Question" [style=filled, fillcolor="#D3D3D3", shape=ellipse];
+    "Questions" [style=filled, fillcolor="#FFFFE0", shape=ellipse];
+
+    # Connections with thicker lines and color-coding for better distinction
+    "Context Assessment" -> "What I Did Wrong Last Time" [label="context_assessment", color="#FF4500", penwidth=2.5];
+    "Context Assessment" -> "Praise" [label="context_assessment", color="#1E90FF", penwidth=2.5];
+    "Context Assessment" -> "Response" [label="context_assessment", color="#32CD32", penwidth=2.5];
+    "Context Assessment" -> "Reasoning About the Table of Contents" [label="context_assessment", color="#FF69B4", penwidth=2.5];
+    "Context Assessment" -> "Context Loss Warnings" [label="context_assessment", color="#4682B4", penwidth=2.5];
+
+    "What I Did Wrong Last Time" -> "Praise" [label="what_i_did_wrong", color="#FF4500", penwidth=2.5];
+    "What I Did Wrong Last Time" -> "Response" [label="what_i_did_wrong", color="#FF6347", penwidth=2.5];
+    "What I Did Wrong Last Time" -> "Reasoning About How to Ask a Good Question" [label="what_i_did_wrong", color="#D2691E", penwidth=2.5];
+
+    "Praise" -> "Response" [label="praise", color="#87CEFA", penwidth=2.5];
+    "Praise" -> "Questions" [label="praise", color="#FFD700", penwidth=2.5];
+    "Praise" -> "Tags" [label="praise", color="#87CEEB", penwidth=2.5];
+
+    "Response" -> "Reasoning About the Table of Contents" [label="response", color="#32CD32", penwidth=2.5];
+    "Response" -> "Reasoning About How to Ask a Good Question" [label="response", color="#98FB98", penwidth=2.5];
+    "Response" -> "Questions" [label="response", color="#90EE90", penwidth=2.5];
+
+    "Reasoning About the Table of Contents" -> "Tags" [label="toc_structure", color="#FFB6C1", penwidth=2.5];
+    "Reasoning About the Table of Contents" -> "Reasoning About How to Ask a Good Question" [label="toc_structure", color="#FF69B4", penwidth=2.5];
+
+    "Context Loss Warnings" -> "Tags" [label="context_loss_warning", color="#4682B4", penwidth=2.5];
+    "Context Loss Warnings" -> "Reasoning About How to Ask a Good Question" [label="context_loss_warning", color="#B0C4DE", penwidth=2.5];
+
+    "Reasoning About How to Ask a Good Question" -> "Questions" [label="insightful_questions", color="#D3D3D3", penwidth=2.5];
+
+    "Tags" -> "Questions" [label="tags", color="#E0FFFF", penwidth=2.5];
+}

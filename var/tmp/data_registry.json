@@ -1,0 +1,76 @@
+{
+    "Context Assessment": {
+        "inputs": [],
+        "outputs": [
+            "context_assessment"
+        ]
+    },
+    "What I Did Wrong Last Time": {
+        "inputs": [
+            "context_assessment"
+        ],
+        "outputs": [
+            "what_i_did_wrong"
+        ]
+    },
+    "Praise": {
+        "inputs": [
+            "context_assessment",
+            "what_i_did_wrong"
+        ],
+        "outputs": [
+            "praise"
+        ]
+    },
+    "Reasoning About the Table of Contents": {
+        "inputs": [
+            "context_assessment"
+        ],
+        "outputs": [
+            "toc_structure"
+        ]
+    },
+    "Response": {
+        "inputs": [
+            "context_assessment",
+            "what_i_did_wrong"
+        ],
+        "outputs": [
+            "response"
+        ]
+    },
+    "Tags": {
+        "inputs": [
+            "praise",
+            "toc_structure"
+        ],
+        "outputs": [
+            "tags"
+        ]
+    },
+    "Reasoning About How to Ask a Good Question": {
+        "inputs": [
+            "what_i_did_wrong",
+            "response"
+        ],
+        "outputs": [
+            "insightful_questions"
+        ]
+    },
+    "Questions": {
+        "inputs": [
+            "response",
+            "insightful_questions",
+            "tags"
+        ],
+        "outputs": [
+            "final_grade"
+        ]
+    },
+    "Judgement": {
+        "inputs": [
+            "final_grade"
+        ],
+        "outputs": []
+    }
+}

@@ -1,11 +1,12 @@
-import os
+import asyncio
 import random
 import time
 
-import requests
 import json
 from abc import ABC, abstractmethod
 from mistralai import Mistral  # Importing the official Mistral library
+
+from lib.pipeline.pipeline_implementation import PipelineContext
 from lib.utils import change_to_project_root
 
 change_to_project_root()
@@ -27,12 +28,12 @@ class MistralAPIClient:
         self.model = model
         self.client = client
 
-    def send_message(self, persona, message: str) -> dict:
+    def send_message(self, persona, context: PipelineContext) -> dict:
         """
         Sends a message to the Mistral API using the persona's specific message structure.
         """
         # Get the prepared message structure from the Persona
-        messages = persona.prepare_message(message)
+        messages = persona.prepare_message(context)
 
         time.sleep(random.randint(1, 10))
         # Use the official Mistral client to send the message and get a response
