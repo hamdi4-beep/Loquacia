@@ -11,8 +11,12 @@
             "id": "b0fb16b0b5ec7ae7",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {}
+              "type": "markdown",
+              "state": {
+                "file": "directory_structure.md",
+                "mode": "source",
+                "source": false
+              }
             }
           }
         ]
@@ -81,6 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "directory_structure.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -97,6 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "directory_structure.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -118,7 +124,9 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {}
+              "state": {
+                "file": "directory_structure.md"
+              }
             }
           }
         ]
@@ -140,40 +148,40 @@
   },
   "active": "b0fb16b0b5ec7ae7",
   "lastOpenFiles": [
-    "Response/vivacious-coral-elephant.md",
-    "Questions/gentle-brown-lion.md",
+    "Questions/nifty-black-raccoon.md",
+    "Tags/nifty-black-raccoon.md",
+    "Reasoning About How to Ask a Good Question/nifty-black-raccoon.md",
+    "Reasoning About the Table of Contents/nifty-black-raccoon.md",
+    "Response/nifty-black-raccoon.md",
+    "Praise/nifty-black-raccoon.md",
+    "What I Did Wrong Last Time/nifty-black-raccoon.md",
+    "Context Assessment/nifty-black-raccoon.md",
+    "Questions/gentle-maroon-buffalo.md",
     "Questions",
-    "Tags/gentle-brown-lion.md",
-    "Reasoning About How to Ask a Good Question/gentle-brown-lion.md",
-    "Reasoning About the Table of Contents/gentle-brown-lion.md",
-    "Response/gentle-brown-lion.md",
-    "Praise/gentle-brown-lion.md",
-    "What I Did Wrong Last Time/gentle-brown-lion.md",
-    "Context Assessment/gentle-brown-lion.md",
-    "Tags/vivacious-coral-elephant.md",
+    "Tags/gentle-maroon-buffalo.md",
     "Tags",
-    "Reasoning About How to Ask a Good Question/vivacious-coral-elephant.md",
+    "Reasoning About How to Ask a Good Question/gentle-maroon-buffalo.md",
     "Reasoning About How to Ask a Good Question",
-    "Reasoning About the Table of Contents/vivacious-coral-elephant.md",
+    "Reasoning About the Table of Contents/gentle-maroon-buffalo.md",
     "Reasoning About the Table of Contents",
+    "Response/gentle-maroon-buffalo.md",
     "Response",
-    "Praise/vivacious-coral-elephant.md",
+    "Praise/jolly-blue-cheetah.md",
+    "Praise/gentle-maroon-buffalo.md",
     "Praise",
-    "What I Did Wrong Last Time/vivacious-coral-elephant.md",
+    "What I Did Wrong Last Time/jolly-blue-cheetah.md",
     "What I Did Wrong Last Time",
-    "Context Assessment/vivacious-coral-elephant.md",
+    "Context Assessment/jolly-blue-cheetah.md",
     "Context Assessment",
-    "Tags/zealous-magenta-octopus.md",
-    "Reasoning About How to Ask a Good Question/zealous-magenta-octopus.md",
-    "Reasoning About the Table of Contents/zealous-magenta-octopus.md",
-    "Response/zealous-magenta-octopus.md",
-    "Praise/zealous-magenta-octopus.md",
-    "What I Did Wrong Last Time/zealous-magenta-octopus.md",
-    "Context Assessment/zealous-magenta-octopus.md",
-    "Tags/zany-mauve-sloth.md",
-    "Reasoning About How to Ask a Good Question/zany-mauve-sloth.md",
-    "Reasoning About the Table of Contents/zany-mauve-sloth.md",
-    "Response/zany-mauve-sloth.md",
+    "directory_structure.md",
+    "Response/calm-brown-gorilla.md",
+    "Questions/undaunted-gray-leopard.md",
+    "Tags/undaunted-gray-leopard.md",
+    "Reasoning About How to Ask a Good Question/undaunted-gray-leopard.md",
+    "Reasoning About the Table of Contents/undaunted-gray-leopard.md",
+    "Response/undaunted-gray-leopard.md",
+    "Praise/undaunted-gray-leopard.md",
+    "What I Did Wrong Last Time/undaunted-gray-leopard.md",
     "Context Loss Warnings",
     "What I Did Wrong"
   ]

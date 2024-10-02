@@ -8,6 +8,15 @@ from lib.utils import print_traceback
 from lib.vault_manager import ObsidianVaultManager
 
 
+import json
+import re
+from lib.message_manager import MessageManager
+from lib.personas import *  # import the personas used in the stages
+from lib.pipeline.pipeline_stages import *
+from lib.utils import print_traceback
+from lib.vault_manager import ObsidianVaultManager
+
+
 class PloinkFlow:
     """Manages the entire pipeline system, orchestrating stages, input, and context management."""
 
@@ -16,11 +25,13 @@ class PloinkFlow:
         self.message_manager = MessageManager(var_path)
         self.stages = {}
         self.edges = []
-        self.executed_stages = set()  # New set to track executed stages
+        self.executed_stages = set()  # Track executed stages to avoid re-running
+        self.stage_histories = {}  # Track last 5 outputs for each stage
 
     def add_stage(self, stage_name, stage):
         """Add a new stage to the PloinkFlow pipeline."""
         self.stages[stage_name] = stage
+        self.stage_histories[stage_name] = []  # Initialize history for each stage
 
     def add_edge(self, from_stage, to_stage, context_key):
         """Add an edge between two stages with a specific context key."""
@@ -29,18 +40,17 @@ class PloinkFlow:
     def run(self, user_input):
         """Execute the pipeline based on the DOT graph structure."""
         self.context = self.message_manager.create_message_context(user_input)
+        self.context.flow = self  # Pass a reference to PloinkFlow so context can access histories
+        self.context.add_user_message(user_input)  # Add user input to the message history
         print(f"Starting pipeline with message ID: {self.context.message_id}")
 
-        # Ensure we are iterating over the correct stages
         if not self.edges:
             print("No edges defined in the flow")
             return
 
-        # Process stages in the order of edges (graph-based execution)
+        # Process stages in the order defined by edges
         for from_stage, to_stage, context_key in self.edges:
-            print(f'from:{from_stage} to:{to_stage} key:{context_key}')
             try:
-                # # Check if the stage has already been executed
                 if from_stage in self.executed_stages:
                     print(f"Skipping already executed stage: {from_stage}")
                     continue
@@ -51,16 +61,34 @@ class PloinkFlow:
                 # Ensure the context contains the key being passed
                 stage.process(self.context, self.vault_manager)
 
-                # Mark this stage as executed
+                # Store the output of the stage
+                output = self.context.get_data(stage.name)
+                if output:
+                    self._update_stage_history(from_stage, output)
+
                 self.executed_stages.add(from_stage)
 
             except Exception as e:
                 print(f"Error in Ploink {stage.name}")
                 print_traceback(e)
-                continue  # Continue to the next stage even if an error occurs
+                continue
 
         print(f"Pipeline completed with message ID: {self.context.message_id}")
-        self.executed_stages = set()
+        self.executed_stages = set()  # Reset after execution
+
+    def _update_stage_history(self, stage_name, output):
+        """Keep the last 5 outputs for each stage."""
+        history = self.stage_histories[stage_name]
+        history.append(output)
+        if len(history) > 5:
+            history.pop(0)
+        self.stage_histories[stage_name] = history
+
+    def _get_stage_history(self, stage_name):
+        """Retrieve the last 5 outputs for a given stage."""
+        return self.stage_histories.get(stage_name, [])
+
+
 
 
 class PloinkFactory:
@@ -93,7 +121,8 @@ class PloinkFactory:
             'Reasoning About the Table of Contents': ReasoningTOCStage(mistral_client, TOCReasoningPersona()),
             'Reasoning About How to Ask a Good Question': ReasoningAboutHowToAskAGoodQuestionStage(mistral_client,
                                                                                                    ReasoningAboutHowToAskAGoodQuestionPersona()),
-            'Questions': QuestionsStage(mistral_client, QuestionsPersona()),  # Add QuestionsStage
+            'Questions': QuestionsStage(mistral_client, QuestionsPersona()),  # Add QuestionsStage,
+            'Input Logger': InputLoggerStage(mistral_client, InputLoggerPersona()),
 
         }
 

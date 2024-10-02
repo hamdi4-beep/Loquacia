@@ -247,3 +247,19 @@ class JudgementStage(PipelineStage):
         except Exception as e:
             print(f"Error in Judgement stage: {e}")
             raise
+
+class InputLoggerStage(PipelineStage):
+    name = 'Input Logger'
+
+    def __init__(self, api_client: MistralAPIClient, persona: Persona):
+        self.api_client = api_client
+        self.persona = persona
+        super().__init__()
+
+    def process(self, context: PipelineContext, vault_manager: ObsidianVaultManager):
+        # Use the persona to log the input to a file
+        # Write the grade to the vault
+        vault_manager.write_to_folder(self.name, context.message_id, context.message)
+        print(f"Input logged for message ID {context.message_id}")
+        return context
+

@@ -10,6 +10,7 @@ class PipelineContext:
         self.registry = registry or {}
         self.metadata = {}
         self.message = message
+        self.user_message_history = []
 
     def __repr__(self):
         return str({
@@ -68,3 +69,13 @@ class PipelineContext:
         Retrieve data from the context.
         """
         return self.data.get(key)
+
+    def add_user_message(self, message):
+        """Add user message to the history, keeping only the last 5 messages."""
+        self.user_message_history.append(message)
+        if len(self.user_message_history) > 5:
+            self.user_message_history.pop(0)
+
+    def get_user_message_history(self):
+        """Return the last 5 user messages."""
+        return self.user_message_history

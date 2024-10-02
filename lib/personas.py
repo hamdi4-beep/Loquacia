@@ -193,3 +193,13 @@ class TOCReasoningPersona(Persona):
             "content": "You reason about what should go in the table of contents, and what additions need to be made"
         })
         return messages
+
+class InputLoggerPersona(Persona):
+    """Persona that logs user input to a file."""
+
+    @handle_context_io('Input Logger')
+    def prepare_message(self, context: PipelineContext, messages: list) -> list:
+        user_input = context.message
+        with open('input_logs.txt', 'a') as log_file:
+            log_file.write(f"{context.message_id}: {user_input}\n")
+        return messages

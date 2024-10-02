@@ -35,7 +35,7 @@ class MistralAPIClient:
         # Get the prepared message structure from the Persona
         messages = persona.prepare_message(context)
 
-        time.sleep(random.randint(1, 10))
+        time.sleep(random.randint(1, 3))
         # Use the official Mistral client to send the message and get a response
         chat_response = self.client.chat.complete(
             model=self.model,
